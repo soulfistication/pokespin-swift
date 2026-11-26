@@ -16,7 +16,6 @@
 		242900D92F0EE08C0044CB26 /* PokemonCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242900D12F0EE08C0044CB26 /* PokemonCellView.swift */; };
 		242900DA2F0EE08C0044CB26 /* SlotMachineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242900D32F0EE08C0044CB26 /* SlotMachineView.swift */; };
 		242900DC2F0EEFC20044CB26 /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242900DB2F0EEFC20044CB26 /* ColorExtensions.swift */; };
-		24C80A802010A83000E359DB /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24C80A7F2010A83000E359DB /* AppDelegate.swift */; };
 		24C80A852010A83000E359DB /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 24C80A832010A83000E359DB /* Main.storyboard */; };
 		24C80A872010A83000E359DB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 24C80A862010A83000E359DB /* Assets.xcassets */; };
 		24C80A8A2010A83000E359DB /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 24C80A882010A83000E359DB /* LaunchScreen.storyboard */; };
@@ -41,7 +40,6 @@
 		242900D42F0EE08C0044CB26 /* SuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuccessView.swift; sourceTree = "<group>"; };
 		242900DB2F0EEFC20044CB26 /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
 		24C80A7C2010A83000E359DB /* PokeSpin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PokeSpin.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		24C80A7F2010A83000E359DB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		24C80A842010A83000E359DB /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		24C80A862010A83000E359DB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		24C80A892010A83000E359DB /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -91,7 +89,6 @@
 				24C80A942010AD0A00E359DB /* Resources */,
 				24C80A912010ACD000E359DB /* Model */,
 				24C80A922010ACD800E359DB /* View */,
-				24C80A7F2010A83000E359DB /* AppDelegate.swift */,
 				242900CD2F0EE0710044CB26 /* PokeSpinApp.swift */,
 				24C80A832010A83000E359DB /* Main.storyboard */,
 				24C80A862010A83000E359DB /* Assets.xcassets */,
@@ -268,7 +265,6 @@
 				242900D92F0EE08C0044CB26 /* PokemonCellView.swift in Sources */,
 				242900DA2F0EE08C0044CB26 /* SlotMachineView.swift in Sources */,
 				84DEA94A2AD014AD00472C1F /* DataStack.swift in Sources */,
-				24C80A802010A83000E359DB /* AppDelegate.swift in Sources */,
 				242900CC2F0EE0570044CB26 /* GameStats.swift in Sources */,
 				24C80AA42010AEC000E359DB /* NetworkClient.swift in Sources */,
 				2C374B2A2ADFD95E00F0572F /* IPokemonStorage.swift in Sources */,

@@ -11,12 +11,10 @@ import SwiftData
 
 @main
 struct PokeSpinApp: App {
-    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .modelContainer(appDelegate.modelContainer)
+                .modelContainer(DataStack.createModelContainer())
         }
     }
 }
