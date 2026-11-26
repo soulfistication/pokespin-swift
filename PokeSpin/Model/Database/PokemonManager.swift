@@ -9,15 +9,24 @@
 import UIKit
 import SwiftData
 
+@MainActor
 struct PokemonManager: IPokemonStorage {
+    
+    static var modelContainer: ModelContainer = {
+        DataStack.createModelContainer()
+    }()
 
+    @MainActor
+    static var modelContext: ModelContext {
+        modelContainer.mainContext
+    }
+    
+    @MainActor
     static func getModelContext() -> ModelContext? {
-        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else {
-            return nil
-        }
-        return appDelegate.modelContext
+        return modelContext
     }
 
+    @MainActor
     static func fetchPokemon(number: Int) -> Pokemon? {
         guard let modelContext = getModelContext() else { return nil }
         
@@ -36,6 +45,7 @@ struct PokemonManager: IPokemonStorage {
         }
     }
 
+    @MainActor
     static func add(pokemon: Pokemon) {
         guard let modelContext = getModelContext() else { return }
         
@@ -49,6 +59,7 @@ struct PokemonManager: IPokemonStorage {
         }
     }
 
+    @MainActor
     static func fetchPokemons() -> [Pokemon] {
         guard let modelContext = getModelContext() else { return [Pokemon]() }
         
@@ -62,6 +73,7 @@ struct PokemonManager: IPokemonStorage {
         }
     }
 
+    @MainActor
     static func deletePokemon(number: Int) {
         guard let modelContext = getModelContext() else { return }
         guard let pokemon = self.fetchPokemon(number: number) else { return }
@@ -75,6 +87,7 @@ struct PokemonManager: IPokemonStorage {
         }
     }
 
+    @MainActor
     static func deletePokemons() {
         guard let modelContext = getModelContext() else { return }
         

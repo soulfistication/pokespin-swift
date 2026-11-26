@@ -6,6 +6,7 @@
 //  Copyright © 2023 Ivan. All rights reserved.
 //
 
+@MainActor
 protocol IPokemonStorage {
     static func add(pokemon: Pokemon)
     static func fetchPokemon(number: Int) -> Pokemon?

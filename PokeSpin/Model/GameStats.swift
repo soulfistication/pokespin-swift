@@ -42,6 +42,7 @@ class GameStats {
         return Double(totalWins) / Double(totalSpins) * 100.0
     }
     
+    @MainActor
     var collectionProgress: Double {
         let unlockedCount = PokemonManager.fetchPokemons().filter { $0.isUnlocked }.count
         return Double(unlockedCount) / Double(Constants.numberOfPokemonsDisplayed) * 100.0
