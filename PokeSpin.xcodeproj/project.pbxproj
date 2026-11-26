@@ -27,7 +27,7 @@
 		2C374B2A2ADFD95E00F0572F /* IPokemonStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C374B292ADFD95E00F0572F /* IPokemonStorage.swift */; };
 		84DEA9432ACD6E0D00472C1F /* PokemonManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DEA9422ACD6E0D00472C1F /* PokemonManager.swift */; };
 		84DEA9482AD010B000472C1F /* Pokemon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DEA9472AD010B000472C1F /* Pokemon.swift */; };
-		84DEA94A2AD014AD00472C1F /* CoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DEA9492AD014AD00472C1F /* CoreDataStack.swift */; };
+		84DEA94A2AD014AD00472C1F /* DataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DEA9492AD014AD00472C1F /* DataStack.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -53,7 +53,7 @@
 		2C374B292ADFD95E00F0572F /* IPokemonStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPokemonStorage.swift; sourceTree = "<group>"; };
 		84DEA9422ACD6E0D00472C1F /* PokemonManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonManager.swift; sourceTree = "<group>"; };
 		84DEA9472AD010B000472C1F /* Pokemon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pokemon.swift; sourceTree = "<group>"; };
-		84DEA9492AD014AD00472C1F /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
+		84DEA9492AD014AD00472C1F /* DataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStack.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -144,7 +144,7 @@
 		24C80AA12010AEA400E359DB /* Database */ = {
 			isa = PBXGroup;
 			children = (
-				84DEA9492AD014AD00472C1F /* CoreDataStack.swift */,
+				84DEA9492AD014AD00472C1F /* DataStack.swift */,
 				84DEA9472AD010B000472C1F /* Pokemon.swift */,
 				84DEA9422ACD6E0D00472C1F /* PokemonManager.swift */,
 			);
@@ -267,7 +267,7 @@
 				242900D82F0EE08C0044CB26 /* SuccessView.swift in Sources */,
 				242900D92F0EE08C0044CB26 /* PokemonCellView.swift in Sources */,
 				242900DA2F0EE08C0044CB26 /* SlotMachineView.swift in Sources */,
-				84DEA94A2AD014AD00472C1F /* CoreDataStack.swift in Sources */,
+				84DEA94A2AD014AD00472C1F /* DataStack.swift in Sources */,
 				24C80A802010A83000E359DB /* AppDelegate.swift in Sources */,
 				242900CC2F0EE0570044CB26 /* GameStats.swift in Sources */,
 				24C80AA42010AEC000E359DB /* NetworkClient.swift in Sources */,
