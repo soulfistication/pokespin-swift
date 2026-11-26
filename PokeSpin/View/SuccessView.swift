@@ -41,7 +41,7 @@ struct SuccessView: View {
                             .animation(.spring(response: 0.6, dampingFraction: 0.6), value: scale)
                         
                         // Pokemon name
-                        Text(pokemon.name!.capitalized)
+                        Text(pokemon.name.capitalized)
                             .font(.system(size: 28, weight: .bold))
                             .scaleEffect(scale == 1.0 ? 1.2 : 1.0)
                             .animation(.easeInOut(duration: 0.5).delay(0.3), value: scale)
