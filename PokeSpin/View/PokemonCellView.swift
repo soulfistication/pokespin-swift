@@ -25,7 +25,6 @@ struct PokemonCellView: View {
                 .fill(Color.creamyBlue)
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
-                        .stroke(Color.blue, lineWidth: 2)
                 )
                 .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
             

@@ -24,8 +24,6 @@ struct PokemonCollectionView: View {
     
     var body: some View {
         ZStack {
-            Color.creamyBlue
-                .ignoresSafeArea()
             
             VStack(spacing: 0) {
                 // Progress section

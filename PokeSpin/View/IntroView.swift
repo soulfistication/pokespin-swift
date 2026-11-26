@@ -16,9 +16,7 @@ struct IntroView: View {
     
     var body: some View {
         ZStack {
-            Color.creamyBlue
-                .ignoresSafeArea()
-            
+
             VStack(spacing: 30) {
                 Spacer()
                 
@@ -51,7 +49,6 @@ struct IntroView: View {
                     .padding(.horizontal)
                 }
                 .padding()
-                .background(Color.white.opacity(0.3))
                 .cornerRadius(12)
                 .padding(.horizontal)
                 
@@ -78,7 +75,6 @@ struct IntroView: View {
                             .foregroundColor(.red)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color.white.opacity(0.3))
                             .cornerRadius(12)
                     }
                     .padding(.horizontal)
@@ -108,4 +104,3 @@ struct IntroView: View {
         updateStats()
     }
 }
-

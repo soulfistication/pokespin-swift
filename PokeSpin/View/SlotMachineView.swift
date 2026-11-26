@@ -232,7 +232,6 @@ struct SlotWheel: View {
             }
         }
         .frame(width: 80, height: 240)
-        .background(Color.white.opacity(0.3))
         .cornerRadius(12)
         .overlay(
             RoundedRectangle(cornerRadius: 12)

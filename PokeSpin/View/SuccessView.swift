@@ -54,7 +54,6 @@ struct SuccessView: View {
                         }
                         .font(.system(size: 18))
                         .padding()
-                        .background(Color.white.opacity(0.3))
                         .cornerRadius(12)
                         .padding(.horizontal)
                         
