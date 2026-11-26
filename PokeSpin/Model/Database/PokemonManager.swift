@@ -21,8 +21,10 @@ struct PokemonManager: IPokemonStorage {
     static func fetchPokemon(number: Int) -> Pokemon? {
         guard let modelContext = getModelContext() else { return nil }
         
+        let pokemonId = Int64(number)
+        
         let descriptor = FetchDescriptor<Pokemon>(
-            predicate: #Predicate<Pokemon> { $0.id == Int64(number) }
+            predicate: #Predicate<Pokemon> { $0.id == pokemonId }
         )
         
         do {
