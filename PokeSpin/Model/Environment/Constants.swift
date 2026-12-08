@@ -12,7 +12,7 @@ struct Constants {
 
     static let numberOfPokemonsDisplayed = 18
     static let numberOfColumnsInSlotMachine = 3
-    static let numberOfRowsInSlotMachine = 12
+    static let numberOfRowsInSlotMachine = 65
 
     enum SegueIdentifier: String {
         case openSlotMachine = "ELSegueIdentifierOpenSlotMachine";

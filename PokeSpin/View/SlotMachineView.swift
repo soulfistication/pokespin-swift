@@ -221,14 +221,17 @@ struct SlotWheel: View {
                     }
                 }
                 .scrollDisabled(true)
-                .onChange(of: selectedRow) { newValue in
+                .onAppear {
+                    DispatchQueue.main.async {
+                        proxy.scrollTo(selectedRow, anchor: .center)
+                    }
+                }
+                .onChange(of: selectedRow) { _, newValue in
                     withAnimation(.easeOut(duration: 1.5)) {
                         proxy.scrollTo(newValue, anchor: .center)
                     }
                 }
-                .onAppear {
-                    proxy.scrollTo(selectedRow, anchor: .center)
-                }
+
             }
         }
         .frame(width: 80, height: 240)
