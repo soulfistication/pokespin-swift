@@ -27,7 +27,7 @@ struct SlotMachineView: View {
     private let impactGenerator = UIImpactFeedbackGenerator(style: .medium)
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack {
                 Color.creamyBlue
                     .ignoresSafeArea()
@@ -92,8 +92,7 @@ struct SlotMachineView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button("Close") {
-                        dismiss()
-                        onDismiss()
+                        closeView()
                     }
                 }
             }
@@ -112,8 +111,8 @@ struct SlotMachineView: View {
         }
         .fullScreenCover(isPresented: $showSuccess) {
             SuccessView(pokemonNumber: pokemonNumber) {
-                dismiss()
-                onDismiss()
+                showSuccess = false
+                closeView()
             }
         }
     }
@@ -187,6 +186,12 @@ struct SlotMachineView: View {
                 showLossAlert = true
             }
         }
+    }
+    
+    // MARK: - Helpers
+    private func closeView() {
+        dismiss()
+        onDismiss()
     }
     
     private func slotSymbol(row: Int) -> String {
