@@ -47,6 +47,7 @@ struct PokemonCollectionView: View {
                         ForEach(1...Constants.numberOfPokemonsDisplayed, id: \.self) { pokemonNumber in
                             PokemonCellView(pokemonNumber: pokemonNumber)
                                 .onTapGesture {
+                                    selectedPokemon = pokemonNumber
                                     handlePokemonTap(pokemonNumber: pokemonNumber)
                                 }
                         }
@@ -68,10 +69,8 @@ struct PokemonCollectionView: View {
             updateProgress()
         }
         .sheet(isPresented: $showSlotMachine) {
-            if let pokemonNumber = selectedPokemon {
-                SlotMachineView(pokemonNumber: pokemonNumber) {
-                    updateProgress()
-                }
+            SlotMachineView(pokemonNumber: selectedPokemon!) {
+                updateProgress()
             }
         }
         .sheet(isPresented: $showSuccess) {
@@ -108,7 +107,6 @@ struct PokemonCollectionView: View {
     }
     
     private func handlePokemonTap(pokemonNumber: Int) {
-        selectedPokemon = pokemonNumber
         let pokemon = PokemonManager.fetchPokemon(number: pokemonNumber)
         let isUnlocked = pokemon?.isUnlocked ?? false
         
