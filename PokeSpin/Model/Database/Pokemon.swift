@@ -10,7 +10,7 @@ import Foundation
 import SwiftData
 
 @Model
-final class Pokemon {
+final class Pokemon: Identifiable {
     var id: Int64
     var name: String
     var weight: Int16

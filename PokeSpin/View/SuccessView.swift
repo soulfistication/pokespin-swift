@@ -13,9 +13,9 @@ struct SuccessView: View {
     let onDismiss: () -> Void
     
     @Environment(\.dismiss) private var dismiss
-    @State private var pokemon: Pokemon? = nil
     @State private var isLoading = true
     @State private var scale: CGFloat = 0.1
+    @State private var pokemon: Pokemon? = nil
     
     private let client = NetworkClient()
     
@@ -83,7 +83,6 @@ struct SuccessView: View {
         // Check if already unlocked
         if let existingPokemon = PokemonManager.fetchPokemon(number: pokemonNumber),
            existingPokemon.isUnlocked {
-            self.pokemon = existingPokemon
             self.isLoading = false
             self.scale = 1.0
             return
@@ -96,17 +95,16 @@ struct SuccessView: View {
             let pokemonDTO = try decoder.decode(PokemonDTO.self, from: pokemonData)
             let pokemon = pokemonDTO.toPokemon()
             pokemon.isUnlocked = true
-            self.pokemon = pokemon
             PokemonManager.add(pokemon: pokemon)
-            
+
             withAnimation {
                 isLoading = false
                 scale = 1.0
             }
+
         } catch {
             print("Error fetching Pokemon: \(error)")
             isLoading = false
         }
     }
 }
-

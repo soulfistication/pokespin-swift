@@ -13,7 +13,6 @@ struct ContentView: View {
         NavigationStack {
             IntroView()
         }
-        .navigationViewStyle(StackNavigationViewStyle())
     }
 }
 

@@ -8,12 +8,15 @@
 
 import SwiftUI
 
+struct SlotMachineTarget: Identifiable {
+    let id = UUID()
+    let pokemonNumber: Int
+}
+
 struct PokemonCollectionView: View {
     @State private var showStats = false
     @State private var unlockedCount = 0
-    @State private var selectedPokemon: Int? = nil
-    @State private var showSlotMachine = false
-    @State private var showSuccess = false
+    @State private var activeSlotTarget: SlotMachineTarget?
     
     private let gameStats = GameStats.shared
     private let columns = [
@@ -47,8 +50,7 @@ struct PokemonCollectionView: View {
                         ForEach(1...Constants.numberOfPokemonsDisplayed, id: \.self) { pokemonNumber in
                             PokemonCellView(pokemonNumber: pokemonNumber)
                                 .onTapGesture {
-                                    selectedPokemon = pokemonNumber
-                                    handlePokemonTap(pokemonNumber: pokemonNumber)
+                                    handleTap(pokemonNumber: pokemonNumber)
                                 }
                         }
                     }
@@ -68,14 +70,19 @@ struct PokemonCollectionView: View {
         .onAppear {
             updateProgress()
         }
-        .sheet(isPresented: $showSlotMachine) {
-            SlotMachineView(pokemonNumber: selectedPokemon!) {
-                updateProgress()
-            }
-        }
-        .sheet(isPresented: $showSuccess) {
-            if let pokemonNumber = selectedPokemon {
-                SuccessView(pokemonNumber: pokemonNumber) {
+        .sheet(item: $activeSlotTarget) { target in
+            if let pokemon = PokemonManager.fetchPokemon(number: target.pokemonNumber) {
+                if pokemon.isUnlocked {
+                    SuccessView(pokemonNumber: target.pokemonNumber) {
+                        updateProgress()
+                    }
+                } else {
+                    SlotMachineView(pokemonNumber: target.pokemonNumber) {
+                        updateProgress()
+                    }
+                }
+            } else {
+                SlotMachineView(pokemonNumber: target.pokemonNumber) {
                     updateProgress()
                 }
             }
@@ -106,15 +113,8 @@ struct PokemonCollectionView: View {
         unlockedCount = PokemonManager.fetchPokemons().filter { $0.isUnlocked }.count
     }
     
-    private func handlePokemonTap(pokemonNumber: Int) {
-        let pokemon = PokemonManager.fetchPokemon(number: pokemonNumber)
-        let isUnlocked = pokemon?.isUnlocked ?? false
-        
-        if isUnlocked {
-            showSuccess = true
-        } else {
-            showSlotMachine = true
-        }
+    private func handleTap(pokemonNumber: Int) {
+        self.activeSlotTarget = SlotMachineTarget(pokemonNumber: pokemonNumber)
     }
-}
 
+}
